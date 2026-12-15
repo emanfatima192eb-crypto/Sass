@@ -1,0 +1,94 @@
+
+$primary-color: #287a55;
+$background-color: #edf5ef;
+$text-color: #333;
+$white: #ffffff;
+
+@mixin center-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    @include center-content;
+    min-height: 100vh;
+    background-color: $background-color;
+    font-family: Arial, sans-serif;
+}
+
+.profile-card {
+    background-color: $white;
+    width: 350px;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+
+    .profile-image {
+        @include center-content;
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 20px;
+        background-color: $primary-color;
+        color: $white;
+        border-radius: 50%;
+        font-size: 25px;
+        font-weight: bold;
+    }
+
+    h1 {
+        color: $text-color;
+        margin-bottom: 8px;
+    }
+
+    h3 {
+        color: $primary-color;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    .skills {
+        @include center-content;
+        gap: 10px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+
+        span {
+            background-color: $background-color;
+            color: $primary-color;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+    }
+
+    button {
+        background-color: $primary-color;
+        color: $white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 6px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: #1c583d;
+        }
+    }
+
+    &:hover {
+        transform: translateY(-5px);
+        transition: 0.3s;
+    }
+}
